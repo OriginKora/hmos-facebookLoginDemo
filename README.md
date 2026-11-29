@@ -6,16 +6,21 @@
 
 1. 使用支持 API 22 的 DevEco Studio 打开项目，执行 Sync / `ohpm install`。
 2. 配置应用签名后运行到设备。
-3. 在页面输入已注册安卓应用的 Facebook App ID，选择登录方式。
+3. 在页面填写 Facebook App ID 和安卓类名（className），选择登录方式。
 
-当前 HAR 的最低兼容版本为 API 21，所以 Demo 的 `compatibleSdkVersion` 设置为 `6.0.1(21)`，目标版本保留 API 22。
+当前 HAR 的最低兼容版本为 API 18；Demo 保留 `compatibleSdkVersion: 6.0.1(21)`，目标版本为 API 22。
 
 ## 登录示例
 
 调用代码集中在 `entry/src/main/ets/pages/Index.ets`：
 
 ```typescript
-const facebookLogin = new FacebookLogin({ appId: appId });
+const appId = this.appId.trim();
+const className = this.className.trim();
+const facebookLogin = new FacebookLogin({
+  appId: appId,
+  className: className
+});
 facebookLogin.login(this.getUIContext(), {
   mode: mode,
   permissions: ['openid', 'public_profile'],
@@ -31,6 +36,8 @@ facebookLogin.login(this.getUIContext(), {
 - 优先 App：`FacebookLoginMode.NATIVE_WITH_FALLBACK`，仅 App 不可用时回退 Web；取消、签名或配置错误不回退。
 
 登录中禁用输入和按钮，避免重复授权。页面展示成功、取消、错误码和授权信息，不输出完整 Token。实际业务可在成功回调处将 `data.accessToken` 交给服务端获取用户信息。
+
+初始化中的 `appId` 和 `className` 均通过页面输入框填写，登录前去除首尾空白并校验非空。`className` 默认预填 `com.example.myfacebooksdk.MainActivity`，可修改为 Facebook 开发者平台注册安卓应用时填写的 Activity 完整类名；登录期间两个输入框均禁用。
 
 ## 宿主配置
 

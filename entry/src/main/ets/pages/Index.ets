@@ -4,8 +4,9 @@ import { FacebookLogin, FacebookLoginMode } from '@kora/fb-login';
 @Component
 struct Index {
   @State appId: string = '';
+  @State className: string = 'com.example.myfacebooksdk.MainActivity';
   @State loggingIn: boolean = false;
-  @State result: string = '输入 Facebook App ID 后选择登录方式。';
+  @State result: string = '填写 Facebook App ID 和安卓类名后选择登录方式。';
 
   private login(mode: FacebookLoginMode): void {
     if (this.loggingIn) {
@@ -17,9 +18,18 @@ struct Index {
       return;
     }
 
+    const className = this.className.trim();
+    if (!className) {
+      this.result = '请先输入安卓类名（className）。';
+      return;
+    }
+
     this.loggingIn = true;
     this.result = '正在登录…';
-    const facebookLogin = new FacebookLogin({ appId: appId });
+    const facebookLogin = new FacebookLogin({
+      appId: appId,
+      className: className
+    });
     facebookLogin.login(this.getUIContext(), {
       mode: mode,
       permissions: ['openid', 'public_profile'],
@@ -63,6 +73,14 @@ struct Index {
           .enabled(!this.loggingIn)
           .onChange((value: string) => {
             this.appId = value;
+          })
+
+        TextInput({ text: this.className, placeholder: '安卓类名（className）' })
+          .fontSize(16)
+          .placeholderFont({ size: 16 })
+          .enabled(!this.loggingIn)
+          .onChange((value: string) => {
+            this.className = value;
           })
 
         Button('App 登录')
