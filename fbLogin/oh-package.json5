@@ -1,0 +1,19 @@
+{
+  "name": "@kora/fb-login",
+  "version": "1.0.1",
+  "license": "OriginKora Platform",
+  "description": "鸿蒙应用Facebook登录。",
+  "devDependencies": {},
+  "keywords": [
+    "OriginKora",
+    "登录"
+  ],
+  "author": {
+    "name": "OriginKora",
+    "email": "yoyo_haha@163.com"
+  },
+  "main": "Index.ets",
+  "repository": "https://github.com/OriginKora/hmos-facebookLoginDemo",
+  "dependencies": {
+  }
+}
