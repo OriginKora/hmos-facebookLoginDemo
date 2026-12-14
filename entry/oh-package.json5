@@ -6,7 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "@kora/fb-login": "file:../libs/facebookLogin.har"
+    "@kora/fb-login": "file:../fbLogin"
   }
 }
 

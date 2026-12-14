@@ -1,6 +1,6 @@
 # FacebookLoginDemo
 
-最小 HarmonyOS Facebook 登录示例，本地引用 `libs/facebookLogin.har`（`@kora/fb-login` 1.0.1），无需复制 SDK 源码。
+HarmonyOS Facebook 登录示例。入口模块 `entry` 通过 `"@kora/fb-login": "file:../fbLogin"` 直接引用项目内的 [fbLogin 源码模块](./fbLogin)。修改 SDK 源码后重新构建 Demo 即可，无需手动打包 HAR。
 
 ## 运行
 
@@ -8,7 +8,7 @@
 2. 配置应用签名后运行到设备。
 3. 在页面填写 Facebook App ID 和安卓类名（className），选择登录方式。
 
-当前 HAR 的最低兼容版本为 API 18；Demo 保留 `compatibleSdkVersion: 6.0.1(21)`，目标版本为 API 22。
+Demo 最低兼容 API 21，目标版本为 API 22。
 
 ## 登录示例
 

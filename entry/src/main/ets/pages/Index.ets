@@ -63,7 +63,7 @@ struct Index {
         Text('Facebook 登录 Demo')
           .fontSize(24)
           .fontWeight(FontWeight.Bold)
-        Text('使用本地 @kora/fb-login SDK')
+        Text('使用本地 fbLogin 源码模块')
           .fontSize(14)
           .fontColor('#666666')
 
